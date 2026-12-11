@@ -12,6 +12,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.SeekBar
 import android.widget.Spinner
@@ -41,6 +42,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvProgress: TextView
     private lateinit var btnPickFile: Button
     private lateinit var btnLoadModel: Button
+    private lateinit var layoutModelPanel: LinearLayout
+    private lateinit var btnToggleModel: Button
+    private lateinit var btnResetChat: Button
     private lateinit var rvChat: RecyclerView
     private lateinit var etInput: EditText
     private lateinit var btnSend: Button
@@ -79,6 +83,9 @@ class MainActivity : AppCompatActivity() {
         tvProgress = findViewById(R.id.tvProgress)
         btnPickFile = findViewById(R.id.btnPickFile)
         btnLoadModel = findViewById(R.id.btnLoadModel)
+        layoutModelPanel = findViewById(R.id.layoutModelPanel)
+        btnToggleModel = findViewById(R.id.btnToggleModel)
+        btnResetChat = findViewById(R.id.btnResetChat)
         rvChat = findViewById(R.id.rvChat)
         etInput = findViewById(R.id.etInput)
         btnSend = findViewById(R.id.btnSend)
@@ -163,6 +170,16 @@ class MainActivity : AppCompatActivity() {
         btnLoadModel.setOnClickListener { onLoadModelClicked() }
         btnSend.setOnClickListener { onSendClicked() }
         btnStop.setOnClickListener { LlamaBridge.nativeStop() }
+        btnToggleModel.setOnClickListener {
+            setModelPanelExpanded(layoutModelPanel.visibility != View.VISIBLE)
+        }
+        btnResetChat.setOnClickListener {
+            if (isGenerating) {
+                Toast.makeText(this, "Tunggu jawaban selesai dulu", Toast.LENGTH_SHORT).show()
+            } else {
+                chatAdapter.clearAll()
+            }
+        }
 
         modelPath = prefs.getString("model_path", null)
         refreshModelPathFromDisk()
@@ -218,6 +235,15 @@ class MainActivity : AppCompatActivity() {
         runGeneration(roles, contents)
     }
 
+    /**
+     * Panel Model & Pengaturan: terbuka kalau belum ada file model,
+     * tertutup (chat lega) kalau model sudah siap.
+     */
+    private fun setModelPanelExpanded(expanded: Boolean) {
+        layoutModelPanel.visibility = if (expanded) View.VISIBLE else View.GONE
+        btnToggleModel.text = if (expanded) "Model ▾" else "Model ▸"
+    }
+
     private fun updateTempLabel() {
         tvTempValue.text = "Temperature: %.2f".format(sbTemp.progress / 100f)
     }
@@ -246,6 +272,7 @@ class MainActivity : AppCompatActivity() {
         } else {
             tvStatus.text = "Belum ada model. Unduh model di atas atau pilih file GGUF lokal."
         }
+        setModelPanelExpanded(modelPath == null || !File(modelPath!!).exists())
         updateLoadButton()
     }
 
@@ -398,6 +425,7 @@ class MainActivity : AppCompatActivity() {
                 if (ok) {
                     tvStatus.text = "Model dimuat: ${LlamaBridge.nativeModelInfo()}"
                     btnLoadModel.text = "Lepas model"
+                    setModelPanelExpanded(false)
                     Toast.makeText(this@MainActivity, "Model berhasil dimuat", Toast.LENGTH_SHORT)
                         .show()
                 } else {

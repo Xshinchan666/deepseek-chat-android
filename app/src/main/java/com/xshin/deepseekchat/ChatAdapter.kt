@@ -33,7 +33,7 @@ class ChatAdapter : RecyclerView.Adapter<ChatAdapter.MessageViewHolder>() {
             params.gravity = Gravity.END
         } else {
             holder.textView.setBackgroundResource(R.drawable.bg_bubble_assistant)
-            holder.textView.setTextColor(ContextCompat.getColor(context, R.color.black))
+            holder.textView.setTextColor(ContextCompat.getColor(context, R.color.text_primary))
             params.gravity = Gravity.START
         }
         holder.textView.layoutParams = params

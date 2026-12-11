@@ -10,6 +10,9 @@
     <string name="hint_input">Tulis pesan…</string>
     <string name="send">Kirim</string>
     <string name="stop">Stop</string>
+    <string name="model_settings">Model</string>
+    <string name="reset_chat">Reset</string>
+    <string name="answer_settings">Pengaturan jawaban</string>
 
     <string name="nav_chat">Chat</string>
     <string name="nav_browser">Browser</string>
