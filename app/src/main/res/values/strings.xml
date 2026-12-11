@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DeepSeek Chat</string>
+    <string name="title_main">DeepSeek Chat — GGUF lokal</string>
+    <string name="status_no_model">Belum ada model. Unduh model di atas atau pilih file GGUF lokal.</string>
+    <string name="hint_hf_token">Token Hugging Face (opsional — isi bila unduhan gagal karena repo gated)</string>
+    <string name="download_model">Unduh model</string>
+    <string name="pick_local_file">Pilih file GGUF lokal</string>
+    <string name="load_model">Muat model</string>
+    <string name="hint_input">Tulis pesan…</string>
+    <string name="send">Kirim</string>
+    <string name="stop">Stop</string>
+
+    <string name="nav_chat">Chat</string>
+    <string name="nav_browser">Browser</string>
+    <string name="nav_accounts">Akun</string>
+
+    <string name="hint_url">Ketik alamat web atau kata kunci…</string>
+    <string name="go">Buka</string>
+    <string name="ask_page">Tanya halaman</string>
+    <string name="save_account">Simpan akun</string>
+    <string name="link_hf">Hugging Face</string>
+    <string name="link_github">GitHub</string>
+    <string name="link_google">Google</string>
+
+    <string name="accounts_title">Akun</string>
+    <string name="hf_token_title">Token Hugging Face</string>
+    <string name="hf_token_desc">Dipakai untuk mengunduh model dari repo Hugging Face yang gated. Disimpan terenkripsi di HP ini. Kolom yang sama juga ada di tab Chat.</string>
+    <string name="github_token_title">Token GitHub</string>
+    <string name="github_token_desc">Personal Access Token dari github.com/settings/tokens (classic, scope repo). Dipakai aplikasi hanya untuk membaca: memeriksa token dan melihat daftar repo kamu. Aplikasi tidak mengubah apa pun di GitHub.</string>
+    <string name="hint_github_token">Token GitHub (Personal Access Token)</string>
+    <string name="save">Simpan</string>
+    <string name="verify_token">Periksa token</string>
+    <string name="my_repos">Lihat repo saya</string>
+    <string name="web_accounts_title">Akun web (login di tab Browser)</string>
+    <string name="web_accounts_desc">Login ke situs apa pun di tab Browser, lalu tekan \"Simpan akun\" supaya situs itu tercatat di sini. Sesi login tersimpan sebagai cookie di HP ini, jadi kamu tetap login setelah aplikasi ditutup.</string>
+    <string name="web_accounts_empty">Belum ada akun web yang disimpan.</string>
+    <string name="clear_browser_data">Hapus semua data browser</string>
+    <string name="clear_browser_data_desc">Menghapus cache, riwayat, dan semua cookie browser di aplikasi ini — semua akun web ikut keluar. Token Hugging Face dan GitHub tidak ikut terhapus.</string>
+    <string name="tokens_secure_note">Token disimpan dengan EncryptedSharedPreferences (terenkripsi dengan kunci di Keystore HP). Token tidak pernah dikirim ke mana pun kecuali ke layanan pemiliknya (Hugging Face / GitHub).</string>
+    <string name="open">Buka</string>
+    <string name="remove">Hapus</string>
+</resources>
