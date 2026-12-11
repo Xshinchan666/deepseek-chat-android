@@ -41,7 +41,7 @@ class ModelDownloader {
 
         var connection = openConnection(url, downloaded, authToken)
         var code = connection.responseCode
-        if (code == HttpURLConnection.HTTP_REQUESTED_RANGE_NOT_SATISFIABLE) {
+        if (code == 416) { // HTTP 416 Requested Range Not Satisfiable (tidak ada konstanta ini di HttpURLConnection)
             // File di server lebih kecil dari posisi lanjutkan: mulai dari nol.
             partFile.delete()
             downloaded = 0L
