@@ -141,7 +141,7 @@ Aplikasi ini **bukan** Muse dan tidak punya server cloud di belakangnya:
    aplikasi pindah ke tab Chat dan model langsung meringkas halaman itu.
 
 File model tersimpan di folder privat aplikasi:
-`Android/data/com.deepseek.chat/files/DeepSeekChat/models/`.
+`Android/data/com.xshin.deepseekchat/files/DeepSeekChat/models/`.
 
 ## Build
 
@@ -164,7 +164,7 @@ APK ada di `app/build/outputs/apk/debug/app-debug.apk`.
 
 ```text
 app/
-  build.gradle.kts            # namespace com.deepseek.chat, NDK/CMake, arm64-v8a,
+  build.gradle.kts            # namespace com.xshin.deepseekchat, NDK/CMake, arm64-v8a,
                               # security-crypto (EncryptedSharedPreferences)
   src/main/
     AndroidManifest.xml       # INTERNET + largeHeap; MainActivity, BrowserActivity,
@@ -172,7 +172,7 @@ app/
     cpp/
       CMakeLists.txt          # FetchContent llama.cpp v1.1.1, library deepseekchat
       llama_jni.cpp           # JNI: init/load/unload/isLoaded/modelInfo/stop/generate
-    java/com/deepseek/chat/
+    java/com/xshin/deepseekchat/
       MainActivity.kt         # UI: unduh, pilih file, chat streaming, pengaturan,
                               # terima teks halaman dari tab Browser
       LlamaBridge.kt          # deklarasi JNI + callback generasi

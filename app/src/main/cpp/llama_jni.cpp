@@ -1,4 +1,4 @@
-// JNI bridge between Kotlin (com.deepseek.chat.LlamaBridge) and llama.cpp v1.1.1.
+// JNI bridge between Kotlin (com.xshin.deepseekchat.LlamaBridge) and llama.cpp v1.1.1.
 //
 // Uses only the public C API from llama.h:
 //   llama_backend_init, llama_model_load_from_file, llama_init_from_model,
@@ -88,7 +88,7 @@ std::string buildFallbackPrompt(const std::vector<std::pair<std::string, std::st
 extern "C" {
 
 JNIEXPORT void JNICALL
-Java_com_deepseek_chat_LlamaBridge_nativeInit(JNIEnv * /* env */, jobject /* thiz */) {
+Java_com_xshin_deepseekchat_LlamaBridge_nativeInit(JNIEnv * /* env */, jobject /* thiz */) {
     if (!g_backend_init) {
         llama_backend_init();
         g_backend_init = true;
@@ -96,7 +96,7 @@ Java_com_deepseek_chat_LlamaBridge_nativeInit(JNIEnv * /* env */, jobject /* thi
 }
 
 JNIEXPORT jboolean JNICALL
-Java_com_deepseek_chat_LlamaBridge_nativeLoadModel(
+Java_com_xshin_deepseekchat_LlamaBridge_nativeLoadModel(
         JNIEnv * env, jobject /* thiz */, jstring jPath, jint nCtx, jint nThreads) {
     if (!g_backend_init) {
         llama_backend_init();
@@ -139,17 +139,17 @@ Java_com_deepseek_chat_LlamaBridge_nativeLoadModel(
 }
 
 JNIEXPORT void JNICALL
-Java_com_deepseek_chat_LlamaBridge_nativeUnload(JNIEnv * /* env */, jobject /* thiz */) {
+Java_com_xshin_deepseekchat_LlamaBridge_nativeUnload(JNIEnv * /* env */, jobject /* thiz */) {
     unloadModelLocked();
 }
 
 JNIEXPORT jboolean JNICALL
-Java_com_deepseek_chat_LlamaBridge_nativeIsLoaded(JNIEnv * /* env */, jobject /* thiz */) {
+Java_com_xshin_deepseekchat_LlamaBridge_nativeIsLoaded(JNIEnv * /* env */, jobject /* thiz */) {
     return (g_model != nullptr && g_ctx != nullptr) ? JNI_TRUE : JNI_FALSE;
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_deepseek_chat_LlamaBridge_nativeModelInfo(JNIEnv * env, jobject /* thiz */) {
+Java_com_xshin_deepseekchat_LlamaBridge_nativeModelInfo(JNIEnv * env, jobject /* thiz */) {
     if (g_model == nullptr) {
         return env->NewStringUTF("Belum ada model yang dimuat");
     }
@@ -168,12 +168,12 @@ Java_com_deepseek_chat_LlamaBridge_nativeModelInfo(JNIEnv * env, jobject /* thiz
 }
 
 JNIEXPORT void JNICALL
-Java_com_deepseek_chat_LlamaBridge_nativeStop(JNIEnv * /* env */, jobject /* thiz */) {
+Java_com_xshin_deepseekchat_LlamaBridge_nativeStop(JNIEnv * /* env */, jobject /* thiz */) {
     g_stop.store(true);
 }
 
 JNIEXPORT jint JNICALL
-Java_com_deepseek_chat_LlamaBridge_nativeGenerate(
+Java_com_xshin_deepseekchat_LlamaBridge_nativeGenerate(
         JNIEnv * env, jobject /* thiz */,
         jobjectArray jRoles, jobjectArray jContents,
         jint maxTokens, jfloat temperature, jfloat topP, jint topK,
